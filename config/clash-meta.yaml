@@ -201,6 +201,20 @@ rule-providers:
     path: ./rule-providers/cloudflare_domain.yaml
     url: https://raw.githubusercontent.com/chinnsenn/ClashCustomRule/master/providers/cloudflare_domain.yaml
     interval: 86400
+  oracle_domain:
+    type: http
+    behavior: domain
+    format: yaml
+    path: ./rule-providers/oracle_domain.yaml
+    url: https://raw.githubusercontent.com/chinnsenn/ClashCustomRule/master/providers/oracle_domain.yaml
+    interval: 86400
+  oracle_ipcidr:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    path: ./rule-providers/oracle_ipcidr.yaml
+    url: https://raw.githubusercontent.com/chinnsenn/ClashCustomRule/master/providers/oracle_ipcidr.yaml
+    interval: 86400
   twitter:
     type: http
     behavior: domain
@@ -738,6 +752,16 @@ proxy-groups:
       - subscription
     proxies:
       - DIRECT
+  - name: 🔴 Oracle
+    type: select
+    use:
+      - subscription
+    proxies:
+      - DIRECT
+      - 🇨🇳 中国节点-自动
+      - 🇨🇳 中国节点
+      - 🚀 节点选择
+      - ♻️ 自动选择
   - name: 🎵 TikTok
     type: select
     use:
@@ -846,6 +870,13 @@ proxy-groups:
     proxies:
       - DIRECT
     filter: '(?i)kr|korea|kor|首尔|韩|韓'
+  - name: 🇨🇳 中国节点
+    type: select
+    use:
+      - subscription
+    proxies:
+      - DIRECT
+    filter: '(?i)中国(?!香港|台湾|澳门|港|台|澳)|中国大陆|内地|回国|\bCN\b|china(?!\s*(?:hong\s?kong|taiwan|macao|macau))|北京|上海|广州|深圳|杭州|成都|重庆|武汉|南京|苏州|西安|长沙|郑州|天津|青岛|宁波|无锡|佛山|东莞|厦门|福州|济南|合肥|昆明|沈阳|大连|哈尔滨|长春|太原|石家庄|南宁|贵阳|兰州|海口|三亚|珠海|中山|惠州|台州|广东|浙江|江苏|四川|福建|山东|湖北|湖南|吉林|黑龙江|辽宁|河北|山西|陕西|河南|安徽|江西|广西|贵州|云南|甘肃|青海|内蒙古|新疆|西藏|宁夏|海南|河源'
   - name: 🇭🇰 香港节点-自动
     type: url-test
     use:
@@ -891,6 +922,14 @@ proxy-groups:
     use:
       - subscription
     filter: '(?i)kr|korea|kor|首尔|韩|韓'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+  - name: 🇨🇳 中国节点-自动
+    type: url-test
+    use:
+      - subscription
+    filter: '(?i)中国(?!香港|台湾|澳门|港|台|澳)|中国大陆|内地|回国|\bCN\b|china(?!\s*(?:hong\s?kong|taiwan|macao|macau))|北京|上海|广州|深圳|杭州|成都|重庆|武汉|南京|苏州|西安|长沙|郑州|天津|青岛|宁波|无锡|佛山|东莞|厦门|福州|济南|合肥|昆明|沈阳|大连|哈尔滨|长春|太原|石家庄|南宁|贵阳|兰州|海口|三亚|珠海|中山|惠州|台州|广东|浙江|江苏|四川|福建|山东|湖北|湖南|吉林|黑龙江|辽宁|河北|山西|陕西|河南|安徽|江西|广西|贵州|云南|甘肃|青海|内蒙古|新疆|西藏|宁夏|海南|河源'
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 100
@@ -1183,6 +1222,8 @@ rules:
   - RULE-SET,deepl_domain,🤖 DeepL
   - RULE-SET,github_domain,🐙 Github
   - RULE-SET,cloudflare_domain,☁️ CloudFlare
+  - RULE-SET,oracle_domain,🔴 Oracle
+  - RULE-SET,oracle_ipcidr,🔴 Oracle,no-resolve
   - RULE-SET,twitter,🐦 Twitter
   - RULE-SET,Line_classical,🎈 Line
   - RULE-SET,spotify_domain,🎼 Spotify
